@@ -125,6 +125,9 @@ p{margin:0 0 14px;color:#b9beba;max-width:62ch}
 .stats span{display:block;font-size:12.5px;line-height:1.35;color:var(--dim);margin-top:6px}
 #cs{width:min(760px,94vw)}
 #cs pre{margin:0;padding:6px 20px 22px;max-height:calc(92vh - 60px);overflow:auto;font:500 13px/1.65 "JetBrains Mono",monospace;color:#9dffb0;white-space:pre-wrap}
+.term .c{color:#3f8f50}.term .k{color:#00ff41}.term .s{color:#ffd76a}.term .f{color:#9dffb0}.term .p{color:#c9ffd6}
+.term.code{background:radial-gradient(ellipse at 70% 10%,#0d1a24,#000 70%);color:#7f8a83}
+.tcur{display:inline-block;width:.6em;height:1.15em;vertical-align:-.22em;background:#00ff41;animation:blink 1s steps(1) infinite}
 /* services */
 .svc{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #1a1e1b;border-bottom:1px solid #1a1e1b}
 .svc div{padding:26px 20px 28px;border-right:1px solid #1a1e1b}
@@ -175,7 +178,7 @@ footer.end a{color:var(--dim);text-decoration:none}footer.end a:hover{color:var(
 @media(max-width:900px){.feature,.feature.rev{grid-template-columns:1fr}.feature.rev .shot{order:0;border-left:0}.feature .shot{border-right:0;border-bottom:1px solid #1a1e1b;aspect-ratio:16/9}
   .grid3{grid-template-columns:1fr}.svc{grid-template-columns:1fr 1fr}.svc div{border-bottom:1px solid #1a1e1b}.svc div:nth-child(2n){border-right:0}
   .about{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}.gal .w2,.gal .w4{grid-column:span 2}}
-@media(max-width:600px){nav ul{display:flex;gap:16px}nav ul li:nth-child(3){display:none}.logo .nm{display:none}nav a{font-size:14px}.hire{padding:8px 14px!important}
+@media(max-width:600px){.term{font-size:10.5px;padding:14px}.grid3 .vis:has(.term){aspect-ratio:5/4}nav ul{display:flex;gap:16px}nav ul li:nth-child(3){display:none}.logo .nm{display:none}nav a{font-size:14px}.hire{padding:8px 14px!important}
   .svc{grid-template-columns:1fr}.svc div{border-right:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
@@ -284,13 +287,7 @@ footer.end a{color:var(--dim);text-decoration:none}footer.end a:hover{color:var(
       </article>
       <article class="card rv">
         <div class="vis" aria-hidden="true">
-<div class="term"><b>[forge]</b> adaptive-zombie-survival 1.20.1
-<i>zombie#41</i> path blocked → <b>dig</b>
-<i>zombie#41</i> breaking oak_planks ███░░
-<i>zombie#17</i> target above → <b>pillar</b> +3
-<i>zombie#09</i> door found → <b>break</b>
-<i>horde</i>     12 tracking player
-<b>&gt;</b> nowhere is safe_</div>
+<div class="term" data-play="azs"></div>
         </div>
         <div class="txt">
           <span class="tag"><span class="dot"></span>Minecraft mod · in development</span>
@@ -301,7 +298,7 @@ footer.end a{color:var(--dim);text-decoration:none}footer.end a:hover{color:var(
       </article>
 
       <article class="card rv">
-        <div class="vis" aria-hidden="true"><div class="lock"><span>[ CLASSIFIED ]</span></div></div>
+        <div class="vis" aria-hidden="true"><div class="term code" data-play="gd"></div></div>
         <div class="txt">
           <span class="tag"><span class="dot off"></span>Games · in development</span>
           <h3>Games</h3>
@@ -701,6 +698,56 @@ document.querySelectorAll(".gal button").forEach(b => b.addEventListener("click"
   const im = b.querySelector("img"); $("lbimg").src = im.src; $("lbimg").alt = im.alt; $("lbcap").textContent = b.dataset.cap; lb.showModal();
 }));
 $("lbx").addEventListener("click", () => lb.close());
+// animated terminals: type a script line by line, hold, then start over (only while on screen)
+const SCRIPTS = {
+  azs: [
+    '<b>[forge]</b> loading adaptive-zombie-survival 1.20.1',
+    '<b>[forge]</b> server-side ai ......... <b>ok</b>',
+    '<i>zombie#41</i> path blocked → <b>dig</b>',
+    '<i>zombie#41</i> breaking oak_planks <b>█████</b> done',
+    '<i>zombie#17</i> target above → <b>pillar</b> +3',
+    '<i>zombie#09</i> door found → <b>break</b>',
+    '<i>horde</i>     12 tracking player',
+    '<b>&gt;</b> nowhere is safe'
+  ],
+  gd: [
+    '<span class="c"># zombie.gd · Godot 4</span>',
+    '<span class="k">extends</span> <span class="f">CharacterBody3D</span>',
+    '',
+    '<span class="k">@export var</span> speed := <span class="s">3.2</span>',
+    '<span class="k">@onready var</span> nav := <span class="p">$NavAgent</span>',
+    '',
+    '<span class="k">func</span> <span class="f">_physics_process</span>(_d):',
+    '    nav.target_position = player.position',
+    '    <span class="k">var</span> next := nav.<span class="f">get_next_path_position</span>()',
+    '    velocity = position.<span class="f">direction_to</span>(next) * speed',
+    '    <span class="k">if</span> <span class="f">is_on_wall</span>(): <span class="f">dig</span>()',
+    '    <span class="f">move_and_slide</span>()'
+  ]
+};
+const esc = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+document.querySelectorAll(".term[data-play]").forEach(el => {
+  const lines = SCRIPTS[el.dataset.play].map(l => {
+    const d = document.createElement("div"); d.innerHTML = l;
+    return [...d.childNodes].map(n => [n.nodeType === 3 ? "" : n.outerHTML.replace(/>[\s\S]*$/, ">"), n.nodeType === 3 ? "" : "</" + n.nodeName.toLowerCase() + ">", n.textContent]);
+  });
+  const part = (segs, n) => segs.map(([o, c, t]) => { const k = Math.max(0, Math.min(t.length, n)); n -= t.length; return k ? o + esc(t.slice(0, k)) + c : ""; }).join("");
+  const full = segs => part(segs, 1e9);
+  const CUR = '<span class="tcur"></span>';
+  if (reduce) { el.innerHTML = lines.map(full).join("\n") + "\n" + CUR; return; }
+  let li = 0, ci = 0, on = false, t = 0;
+  const step = () => {
+    t = 0; if (!on) return;
+    if (li >= lines.length) { li = 0; ci = 0; el.innerHTML = CUR; t = setTimeout(step, 500); return; }
+    const segs = lines[li], len = segs.reduce((a, s) => a + s[2].length, 0);
+    ci = Math.min(len, ci + 2);
+    el.innerHTML = lines.slice(0, li).map(full).join("\n") + (li ? "\n" : "") + part(segs, ci) + CUR;
+    if (ci >= len) { li++; ci = 0; t = setTimeout(step, li >= lines.length ? 2800 : 260); }
+    else t = setTimeout(step, 30);
+  };
+  el.innerHTML = CUR;
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !t) step(); }).observe(el);
+});
 const cs = $("cs");
 $("csopen").addEventListener("click", () => cs.showModal());
 $("csx").addEventListener("click", () => cs.close());
