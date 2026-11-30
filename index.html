@@ -139,6 +139,27 @@ p{margin:0 0 14px;color:#b9beba;max-width:62ch}
 .phones img:nth-child(2){width:31%!important;transform:translateY(-4%)}
 .feature:hover .phones img:nth-child(1){transform:rotate(-2deg)}.feature:hover .phones img:nth-child(3){transform:rotate(2deg)}
 .phones img{transition:transform .5s}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 8px}
+.filt button[aria-pressed=true]{color:#020a03;background:var(--g);border-color:var(--g);font-weight:600}
+.grp{margin-top:clamp(34px,4vw,54px)}
+.grp[hidden]{display:none}
+.gh{display:flex;align-items:center;gap:12px;margin:0 0 16px;font:500 13px "JetBrains Mono",monospace;color:var(--dim);text-transform:uppercase;letter-spacing:.12em;max-width:none}
+.gh::after{content:"";flex:1;height:1px;background:#1a1e1b}
+.gh em{font-style:normal;color:#3f8f50;order:2}
+.gh::before{content:"//";color:#3f8f50}
+.lead+.grid3{margin-top:clamp(14px,2vw,22px)}
+.grp .grid3{margin-top:0}
+.grp .lead+.grid3{margin-top:clamp(14px,2vw,22px)}
+.grid3 .txt{display:flex;flex-direction:column;flex:1}
+.grid3 .txt .d{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3.1em}
+.grid3 .txt .links{margin-top:auto;padding-top:20px}
+.grid3 .chips{margin-bottom:0}
+#dt{width:min(780px,94vw)}
+.dtb{padding:8px 24px 26px;max-height:calc(92vh - 60px);overflow:auto}
+.dtb p{color:#b9beba;max-width:none}
+.dtb h4{display:flex;justify-content:space-between;gap:12px;font:500 12px "JetBrains Mono",monospace;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;margin:24px 0 10px}
+.dtb h4 a{color:var(--g);text-decoration:none;text-transform:none;letter-spacing:0}
+.dtb pre{margin:0;padding:16px 18px;border:1px solid #1a1e1b;border-radius:10px;background:#050805;font:500 12.5px/1.65 "JetBrains Mono",monospace;color:#9dffb0;white-space:pre-wrap}
 /* services */
 .svc{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #1a1e1b;border-bottom:1px solid #1a1e1b}
 .svc div{padding:26px 20px 28px;border-right:1px solid #1a1e1b}
@@ -231,8 +252,16 @@ footer.end a{color:var(--dim);text-decoration:none}footer.end a:hover{color:var(
   <div class="wrap">
     <p class="cmd rv">ls ./work</p>
     <h2 class="chrome rv" id="work-h">Selected work</h2>
-
-    <article class="card feature rv">
+    <div class="filt rv" role="group" aria-label="Filter projects">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="apps" aria-pressed="false">Apps</button>
+      <button type="button" data-f="client" aria-pressed="false">Client work</button>
+      <button type="button" data-f="games" aria-pressed="false">Games &amp; mods</button>
+    </div>
+    <div class="grp" data-grp="apps">
+      <p class="gh rv"><span>Apps</span><em>3</em></p>
+      <div class="lead rv">
+<article class="card feature">
       <a class="shot" href="#" data-gal="nexora" aria-label="See Nexora Engine screenshots">
         <img src="img/nexora/home-dark-1920.webp" width="1600" height="900" loading="lazy" alt="Nexora Engine home screen in the dark theme, with recent documents and the master database">
       </a>
@@ -249,98 +278,80 @@ footer.end a{color:var(--dim);text-decoration:none}footer.end a:hover{color:var(
         </div>
       </div>
     </article>
-
-    <article class="card feature rev rv">
-      <a class="shot" href="#" data-gal="ledger" aria-label="See Ledger Line screenshots">
-        <img src="img/ledger/picker-dark.webp" width="1280" height="680" loading="lazy" alt="Ledger Line quote builder with the item picker open, showing the AI&#39;s suggested catalogue matches">
-      </a>
-      <div class="txt">
-        <span class="tag"><span class="dot"></span>AI system · Innodata AI Catalyst '26</span>
-        <h3>Ledger Line</h3>
-        <p>A multi-agent AI quoting desk for a manufacturer. It reads a customer's request by email, Excel or PDF, then matches every item to the catalogue, prices it, checks stock and margins and hands a checked quote to a person for approval.</p>
-        <p>I led Team Ledger Line (NSBM Green University) and designed and built the whole system. The AI only reads language; all the arithmetic and checks run in code, and every number can be replayed offline.</p>
-        <div class="stats">
-          <div><b>28/28</b><span>planted wrong item picks caught</span></div>
-          <div><b>80/80</b><span>price faults caught, 0 false alarms</span></div>
-          <div><b>+20–30</b><span>points over single-prompt AI on hand-written requests</span></div>
-        </div>
-        <ul class="chips"><li>Python</li><li>Google Gemini</li><li>6 agents</li><li>pytest</li></ul>
-        <div class="links">
-          <button type="button" class="btn go" id="csopen">Case study</button>
-          <button type="button" class="btn" data-gal="ledger">Screenshots</button>
-        </div>
       </div>
-    </article>
-
-    <article class="card feature rv">
-      <a class="shot phones" href="#" data-gal="cms" aria-label="See Career Market Simulator screenshots">
-        <img src="img/cms/explore.webp" width="540" height="1169" loading="lazy" alt="Explore screen listing careers with job-ad trend lines">
-        <img src="img/cms/welcome.webp" width="540" height="1169" loading="lazy" alt="Career Market Simulator welcome screen">
-        <img src="img/cms/market-trends.webp" width="540" height="1168" loading="lazy" alt="Market trends chart of online job ads with a forecast">
-      </a>
-      <div class="txt">
-        <span class="tag"><span class="dot"></span>Mobile app · iOS &amp; Android</span>
-        <h3>Career Market Simulator</h3>
-        <p>A mobile app for students: see where the jobs are, check your skills against a career, and plan what to learn next.</p>
-        <p>It explores 40 careers with official job-ad figures for Australia and New Zealand and a simple forecast. A skill-gap roadmap shows what to learn first, a "what if" simulator shows how your match changes, and a skill finder reads your CV. It works offline and without an account.</p>
-        <div class="stats">
-          <div><b>40</b><span>careers across IT, business, engineering, science</span></div>
-          <div><b>1,700+</b><span>skills from the ESCO classification</span></div>
-          <div><b>Offline</b><span>no account needed; optional sign-in syncs</span></div>
-        </div>
-        <ul class="chips"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Supabase</li><li>Python</li><li>Jest</li></ul>
-        <div class="links">
-          <button type="button" class="btn" data-gal="cms">Screenshots</button>
-        </div>
-      </div>
-    </article>
-
-    <div class="grid3">
+      <div class="grid3">
       <article class="card rv">
-        <a class="vis" href="#" data-gal="pyromax" aria-label="See the Pyromax home page">
-          <img src="img/pyromax-hero.webp" width="1600" height="930" loading="lazy" alt="Pyromax Engineering website shown on desktop and phone">
-        </a>
+        <a class="vis" href="#" data-gal="ledger" aria-label="See Ledger Line screenshots"><img src="img/ledger/picker-dark.webp" width="1280" height="680" loading="lazy" alt="Ledger Line quote builder with the AI item picker open"></a>
+        <div class="txt">
+          <span class="tag"><span class="dot"></span>AI system · Innodata AI Catalyst '26</span>
+          <h3>Ledger Line</h3>
+          <p class="d">A multi-agent AI quoting desk: it reads a customer&#39;s request, prices and checks every line, then a person approves.</p>
+          <ul class="chips"><li>Python</li><li>Google Gemini</li><li>6 agents</li><li>pytest</li></ul>
+          <div class="links"><button type="button" class="btn" data-det="ledger">Details</button><button type="button" class="btn" data-gal="ledger">Screenshots</button></div>
+        </div>
+      </article>
+      <article class="card rv">
+        <a class="vis phones" href="#" data-gal="cms" aria-label="See Career Market Simulator screenshots"><img src="img/cms/explore.webp" width="540" height="1169" loading="lazy" alt="Explore screen"><img src="img/cms/welcome.webp" width="540" height="1169" loading="lazy" alt="Welcome screen"><img src="img/cms/market-trends.webp" width="540" height="1168" loading="lazy" alt="Market trends screen"></a>
+        <div class="txt">
+          <span class="tag"><span class="dot"></span>Mobile app · iOS &amp; Android</span>
+          <h3>Career Market Simulator</h3>
+          <p class="d">A mobile app for students: see where the jobs are, check your skills against a career, and plan what to learn next.</p>
+          <ul class="chips"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Supabase</li></ul>
+          <div class="links"><button type="button" class="btn" data-det="cms">Details</button><button type="button" class="btn" data-gal="cms">Screenshots</button></div>
+        </div>
+      </article>
+      </div>
+    </div>
+    <div class="grp" data-grp="client">
+      <p class="gh rv"><span>Client work</span><em>2</em></p>
+
+      <div class="grid3">
+      <article class="card rv">
+        <a class="vis" href="#" data-gal="pyromax" aria-label="See the Pyromax home page"><img src="img/pyromax-hero.webp" width="1600" height="930" loading="lazy" alt="Pyromax Engineering website on desktop and phone"></a>
         <div class="txt">
           <span class="tag"><span class="dot amber"></span>Client website · launching Dec 2026</span>
           <h3>Pyromax Engineering</h3>
-          <p>An 8-page site for a fire engineering consultancy in Sri Lanka. Hand-written HTML, CSS and JS with no framework, hosted on Cloudflare Pages with a custom domain and security headers.</p>
-          <p class="note" style="margin:0">Client project: only the home page is shown here.</p>
+          <p class="d">An 8-page website for a fire engineering consultancy in Sri Lanka, hand-written with no framework.</p>
           <ul class="chips"><li>HTML</li><li>CSS</li><li>JS</li><li>Cloudflare Pages</li></ul>
+          <div class="links"><button type="button" class="btn" data-det="pyromax">Details</button><button type="button" class="btn" data-gal="pyromax">Screenshots</button></div>
         </div>
       </article>
-
       <article class="card rv">
         <div class="vis lunar"><img src="img/lunar/logo.webp" width="256" height="256" loading="lazy" alt="Lunar Launch 777 logo: a golden 7 in a red coin with a rocket and a moon"></div>
         <div class="txt">
           <span class="tag"><span class="dot"></span>Client game · commissioned</span>
           <h3>Lunar Launch 777</h3>
-          <p>A 5-reel, 9-line slot game in a neon space world, with rocket free spins, BIG and MEGA wins and separate desktop and phone layouts. It runs in the browser.</p>
-          <p class="note" style="margin:0">Client project: only the logo is shown here.</p>
+          <p class="d">A 5-reel, 9-line slot game in a neon space world, built in Godot to run in the browser on desktop and phones.</p>
           <ul class="chips"><li>Godot 4</li><li>GDScript</li><li>Web build</li><li>Desktop + mobile</li></ul>
-          <div class="links"><button type="button" class="btn" id="rmopen">README.txt</button></div>
+          <div class="links"><button type="button" class="btn" data-det="lunar">Details</button></div>
         </div>
       </article>
+      </div>
+    </div>
+    <div class="grp" data-grp="games">
+      <p class="gh rv"><span>Games &amp; mods</span><em>2</em></p>
+
+      <div class="grid3">
       <article class="card rv">
-        <div class="vis" aria-hidden="true">
-<div class="term" data-play="azs"></div>
-        </div>
+        <div class="vis" aria-hidden="true"><div class="term" data-play="azs"></div></div>
         <div class="txt">
           <span class="tag"><span class="dot"></span>Minecraft mod · in development</span>
           <h3>Adaptive Zombie Survival</h3>
-          <p>A server-side Forge mod where zombies stop waiting at your walls. They dig through blocks, break doors and pillar up to reach you.</p>
+          <p class="d">A server-side Forge mod where zombies stop waiting at your walls: they dig, break doors and pillar up to reach you.</p>
           <ul class="chips"><li>Forge 1.20.1</li><li>Java 17</li><li>Server-side</li></ul>
+          <div class="links"><button type="button" class="btn" data-det="azs">Details</button></div>
         </div>
       </article>
-
       <article class="card rv">
         <div class="vis" aria-hidden="true"><div class="term code" data-play="gd"></div></div>
         <div class="txt">
           <span class="tag"><span class="dot off"></span>Games · in development</span>
           <h3>Games</h3>
-          <p>Survival and systems-heavy games in Godot and Unreal Engine. They're still under wraps, so more soon.</p>
+          <p class="d">Survival and systems-heavy games in Godot and Unreal Engine. They are still under wraps, so more soon.</p>
           <ul class="chips"><li>Godot</li><li>GDScript</li><li>Unreal Engine</li><li>C++</li></ul>
         </div>
       </article>
+      </div>
     </div>
   </div>
 </section>
@@ -425,9 +436,15 @@ footer.end a{color:var(--dim);text-decoration:none}footer.end a:hover{color:var(
   </div>
 </footer>
 
-<dialog id="cs" aria-label="Ledger Line case study">
-  <div class="bar"><span>ledger-line/case-study.txt</span><span><a class="btn" style="min-height:40px" href="img/ledger/case-study.txt" target="_blank" rel="noopener">Open .txt</a> <button type="button" id="csx">Close ✕</button></span></div>
-  <pre>LEDGER LINE
+<dialog id="dt" aria-labelledby="dtt">
+  <div class="bar"><span id="dtt"></span><button type="button" id="dtx">Close ✕</button></div>
+  <div class="dtb" id="dtb"></div>
+</dialog>
+<template id="d-ledger" data-title="Ledger Line"><p>A multi-agent AI quoting desk for a manufacturer. It reads a customer's request by email, Excel or PDF, then matches every item to the catalogue, prices it, checks stock and margins and hands a checked quote to a person for approval.</p>
+<p>I led Team Ledger Line (NSBM Green University) at Innodata AI Catalyst '26 and designed and built the whole system. The AI only reads language; all the arithmetic and checks run in code, and every number can be replayed offline.</p>
+<div class="stats"><div><b>28/28</b><span>planted wrong item picks caught</span></div><div><b>80/80</b><span>price faults caught, 0 false alarms</span></div><div><b>+20–30</b><span>points over single-prompt AI on hand-written requests</span></div></div>
+<h4>Case study <a href="img/ledger/case-study.txt" target="_blank" rel="noopener">open .txt ↗</a></h4>
+<pre>LEDGER LINE
 Multi-agent AI quoting system for a manufacturer
 Innodata AI Catalyst &#x27;26 (University Track), Team Ledger Line, NSBM Green University
 November 2026
@@ -507,12 +524,17 @@ WHAT I LEARNED
     checks) and where they don&#x27;t (easy, word-for-word requests).
   - Put the arithmetic and the checks in code, and use the AI only for reading
     language.
-  - Make every number reproducible, so anyone can check it.</pre>
-</dialog>
-
-<dialog id="rm" aria-label="Lunar Launch 777 README">
-  <div class="bar"><span>lunar-launch-777/README.txt</span><span><a class="btn" style="min-height:40px" href="img/lunar/README.txt" target="_blank" rel="noopener">Open .txt</a> <button type="button" id="rmx">Close ✕</button></span></div>
-  <pre>LUNAR LAUNCH 777
+  - Make every number reproducible, so anyone can check it.</pre></template>
+<template id="d-cms" data-title="Career Market Simulator · mobile app"><p>A mobile app for students: see where the jobs are, check your skills against a career, and plan what to learn next.</p>
+<p>It covers 40 careers with official monthly job-ad figures for Australia and New Zealand and a simple forecast for Australia. A skill-gap roadmap shows what to learn first, a "what if" simulator shows how your match changes, a skill finder reads your CV, and real job ads ship with the app. It works offline and without an account; optional sign-in syncs your skills across phones.</p>
+<div class="stats"><div><b>40</b><span>careers across IT, business, engineering, science</span></div><div><b>1,700+</b><span>skills from the ESCO classification</span></div><div><b>Offline</b><span>no account needed; optional sign-in syncs</span></div></div>
+<ul class="chips"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Expo Router</li><li>Supabase</li><li>Python</li><li>Jest</li><li>GitHub Actions</li></ul>
+<p class="note">Data: Jobs and Skills Australia, Stats NZ, ESCO and the Adzuna API, each credited in the app.</p></template>
+<template id="d-pyromax" data-title="Pyromax Engineering"><p>An 8-page website for Pyromax Engineering Solution, a fire engineering consultancy in Sri Lanka. Hand-written HTML, CSS and JS with no framework or build step, hosted on Cloudflare Pages with a custom domain, HTTPS and security headers. It works on desktop and phones and launches in December 2026.</p>
+<p class="note">Client project: only the home page is shown. The other pages stay private.</p></template>
+<template id="d-lunar" data-title="Lunar Launch 777"><p class="note">Client project: only the logo and this README are shared. The code, assets and gameplay stay private.</p>
+<h4>README.txt <a href="img/lunar/README.txt" target="_blank" rel="noopener">open .txt ↗</a></h4>
+<pre>LUNAR LAUNCH 777
 ================
 A 5-reel, 9-line slot game set in a neon cosmic world:
 classic glossy slot symbols meet rockets, moons and starfields.
@@ -544,8 +566,9 @@ TEAM
 ----
 Arcline Studios: game design, programming, UI and art direction.
 
-All rights to the game belong to the commissioning client.</pre>
-</dialog>
+All rights to the game belong to the commissioning client.</pre></template>
+<template id="d-azs" data-title="Adaptive Zombie Survival"><p>A Minecraft Forge mod for 1.20.1 (Java 17) that makes zombies fight their way to you. When a path is blocked they dig through blocks, they break doors, and when you are above them they pillar up to reach you, while the horde keeps tracking the player.</p>
+<p>It runs on the server side. Still in development.</p></template>
 
 <dialog id="lb" aria-label="Screenshot">
   <div class="bar"><span id="lbcap"></span><span class="nav"><button type="button" id="lbp" aria-label="Previous">‹</button><span class="cnt" id="lbn"></span><button type="button" id="lbnx" aria-label="Next">›</button><button type="button" id="lbx">Close ✕</button></span></div>
@@ -766,14 +789,20 @@ document.querySelectorAll(".term[data-play]").forEach(el => {
   el.innerHTML = CUR;
   new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !t) step(); }).observe(el);
 });
-const cs = $("cs");
-$("csopen").addEventListener("click", () => cs.showModal());
-$("csx").addEventListener("click", () => cs.close());
-cs.addEventListener("click", e => { if (e.target === cs) cs.close(); });
-const rm = $("rm");
-$("rmopen").addEventListener("click", () => rm.showModal());
-$("rmx").addEventListener("click", () => rm.close());
-rm.addEventListener("click", e => { if (e.target === rm) rm.close(); });
+// project details pop-up (content lives in <template id="d-...">)
+const dt = $("dt");
+document.querySelectorAll("[data-det]").forEach(btn => btn.addEventListener("click", () => {
+  const tp = $("d-" + btn.dataset.det); $("dtt").textContent = tp.dataset.title;
+  $("dtb").replaceChildren(tp.content.cloneNode(true)); dt.showModal(); $("dtb").scrollTop = 0;
+}));
+$("dtx").addEventListener("click", () => dt.close());
+dt.addEventListener("click", e => { if (e.target === dt) dt.close(); });
+// filter buttons: show one group or all
+const fb = [...document.querySelectorAll(".filt button")];
+fb.forEach(b => b.addEventListener("click", () => {
+  fb.forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.querySelectorAll(".grp").forEach(g => { g.hidden = b.dataset.f !== "all" && g.dataset.grp !== b.dataset.f; g.querySelectorAll(".rv").forEach(e => e.classList.add("in")); });
+}));
 lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
 }
 </script>
