@@ -99,7 +99,7 @@ p{margin:0 0 14px;color:#b9beba;max-width:62ch}
 .feature .shot{display:block;height:100%;border-right:1px solid #1a1e1b;background:#000}
 .feature .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
 .feature .txt,.grid3 .txt{padding:clamp(22px,3vw,40px)}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,22px);margin-top:clamp(14px,2vw,22px)}
+.grid3{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(14px,2vw,22px);margin-top:clamp(14px,2vw,22px)}
 .grid3 .card{display:flex;flex-direction:column}
 .grid3 .vis{aspect-ratio:16/10;border-bottom:1px solid #1a1e1b;background:#000;overflow:hidden;position:relative}
 .grid3 .vis img{width:100%;height:100%;object-fit:cover;display:block}
@@ -109,6 +109,13 @@ p{margin:0 0 14px;color:#b9beba;max-width:62ch}
 .lock{position:absolute;inset:0;display:grid;place-items:center;font:500 13px "JetBrains Mono",monospace;color:#3f8f50;letter-spacing:.2em;
   background:repeating-linear-gradient(0deg,#000 0 3px,#030703 3px 4px)}
 .lock span{border:1px solid #1d3a24;padding:10px 16px;border-radius:6px;background:#000c}
+.lunar{display:grid;place-items:center;background:radial-gradient(circle at 50% 55%,#3a0f3f 0%,#140a24 45%,#000 80%)}
+.lunar::before{content:"";position:absolute;inset:0;opacity:.7;
+  background-image:radial-gradient(1.5px 1.5px at 12% 20%,#fff,transparent),radial-gradient(1px 1px at 30% 75%,#fff,transparent),radial-gradient(1.5px 1.5px at 78% 18%,#fff,transparent),radial-gradient(1px 1px at 88% 66%,#fff,transparent),radial-gradient(1px 1px at 55% 10%,#fff,transparent),radial-gradient(1.5px 1.5px at 20% 50%,#ffd76a,transparent),radial-gradient(1px 1px at 68% 88%,#fff,transparent)}
+.lunar img{position:relative;width:auto!important;height:62%!important;object-fit:contain!important;filter:drop-shadow(0 8px 30px #ff3d7f55)}
+.grid3 .card:hover .lunar img{transform:rotate(-4deg) scale(1.04);transition:transform .5s}
+#rm{width:min(680px,94vw)}
+#rm pre{margin:0;padding:6px 20px 22px;max-height:calc(92vh - 60px);overflow:auto;font:500 13px/1.7 "JetBrains Mono",monospace;color:#9dffb0;white-space:pre-wrap}
 /* services */
 .svc{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #1a1e1b;border-bottom:1px solid #1a1e1b}
 .svc div{padding:26px 20px 28px;border-right:1px solid #1a1e1b}
@@ -234,6 +241,17 @@ footer.end a{color:var(--dim);text-decoration:none}footer.end a:hover{color:var(
       </article>
 
       <article class="card rv">
+        <div class="vis lunar"><img src="img/lunar/logo.webp" width="256" height="256" loading="lazy" alt="Lunar Launch 777 logo: a golden 7 in a red coin with a rocket and a moon"></div>
+        <div class="txt">
+          <span class="tag"><span class="dot"></span>Client game · commissioned</span>
+          <h3>Lunar Launch 777</h3>
+          <p>A 5-reel, 9-line slot game in a neon space world, with rocket free spins, BIG and MEGA wins and separate desktop and phone layouts. It runs in the browser.</p>
+          <p class="note" style="margin:0">Client project: only the logo is shown here.</p>
+          <ul class="chips"><li>Godot 4</li><li>GDScript</li><li>Web build</li><li>Desktop + mobile</li></ul>
+          <div class="links"><button type="button" class="btn" id="rmopen">README.txt</button></div>
+        </div>
+      </article>
+      <article class="card rv">
         <div class="vis" aria-hidden="true">
 <div class="term"><b>[forge]</b> adaptive-zombie-survival 1.20.1
 <i>zombie#41</i> path blocked → <b>dig</b>
@@ -355,6 +373,43 @@ footer.end a{color:var(--dim);text-decoration:none}footer.end a:hover{color:var(
     <a href="#top">Back to top ↑</a>
   </div>
 </footer>
+
+<dialog id="rm" aria-label="Lunar Launch 777 README">
+  <div class="bar"><span>lunar-launch-777/README.txt</span><span><a class="btn" style="min-height:40px" href="img/lunar/README.txt" target="_blank" rel="noopener">Open .txt</a> <button type="button" id="rmx">Close ✕</button></span></div>
+  <pre>LUNAR LAUNCH 777
+================
+A 5-reel, 9-line slot game set in a neon cosmic world:
+classic glossy slot symbols meet rockets, moons and starfields.
+
+SHOWCASE ONLY: this is a commissioned client project. The source
+code, assets and game data are private and are not shared here.
+
+ABOUT THE GAME
+--------------
+- 5 reels x 3 rows, 9 paylines; winning lines light up
+- Symbols: Seven, Bar, Bell, Cherry, Clover, Moon,
+  a Wild joker hat and a Rocket scatter
+- Free spins: 3+ Rockets launch a free-spin round with boosted wins
+- BIG and MEGA win banners, coin showers, screen shake, rocket launches
+- Seven colour-coded bet chips, one tap to set the bet
+- Built-in 5-page guide with example boards
+- Desktop and mobile: landscape and portrait layouts, touch controls,
+  sharp text on high-DPI phones
+- Runs in the browser as a web build
+
+BUILT WITH
+----------
+- Godot 4 (GDScript), exported for the web
+- Vector UI drawn in-engine (bet chips, logo, icons)
+- Symbol and background art made with AI image tools, then edited
+- Sound effects from Pixabay
+
+TEAM
+----
+Arcline Studios: game design, programming, UI and art direction.
+
+All rights to the game belong to the commissioning client.</pre>
+</dialog>
 
 <dialog id="lb" aria-label="Screenshot">
   <div class="bar"><span id="lbcap"></span><button type="button" id="lbx">Close ✕</button></div>
@@ -521,6 +576,10 @@ document.querySelectorAll(".gal button").forEach(b => b.addEventListener("click"
   const im = b.querySelector("img"); $("lbimg").src = im.src; $("lbimg").alt = im.alt; $("lbcap").textContent = b.dataset.cap; lb.showModal();
 }));
 $("lbx").addEventListener("click", () => lb.close());
+const rm = $("rm");
+$("rmopen").addEventListener("click", () => rm.showModal());
+$("rmx").addEventListener("click", () => rm.close());
+rm.addEventListener("click", e => { if (e.target === rm) rm.close(); });
 lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
 }
 </script>
