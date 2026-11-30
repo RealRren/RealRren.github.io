@@ -159,6 +159,10 @@ p{margin:0 0 14px;color:#b9beba;max-width:62ch}
 .dtb p{color:#b9beba;max-width:none}
 .dtb h4{display:flex;justify-content:space-between;gap:12px;font:500 12px "JetBrains Mono",monospace;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;margin:24px 0 10px}
 .dtb h4 a{color:var(--g);text-decoration:none;text-transform:none;letter-spacing:0}
+.dtb ul{margin:0 0 14px;padding-left:20px;color:#b9beba}
+.dtb li{margin:5px 0}.dtb li::marker{color:#3f8f50}
+.dtb b{color:var(--ink);font-weight:600}
+.dtb code{font:500 .88em "JetBrains Mono",monospace;color:#9dffb0;background:#07130a;border:1px solid #1d3a24;border-radius:5px;padding:1px 6px}
 .dtb pre{margin:0;padding:16px 18px;border:1px solid #1a1e1b;border-radius:10px;background:#050805;font:500 12.5px/1.65 "JetBrains Mono",monospace;color:#9dffb0;white-space:pre-wrap}
 /* services */
 .svc{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #1a1e1b;border-bottom:1px solid #1a1e1b}
@@ -337,8 +341,8 @@ footer.end a{color:var(--dim);text-decoration:none}footer.end a:hover{color:var(
         <div class="txt">
           <span class="tag"><span class="dot"></span>Minecraft mod · in development</span>
           <h3>Adaptive Zombie Survival</h3>
-          <p class="d">A server-side Forge mod where zombies stop waiting at your walls: they dig, break doors and pillar up to reach you.</p>
-          <ul class="chips"><li>Forge 1.20.1</li><li>Java 17</li><li>Server-side</li></ul>
+          <p class="d">A server-side Forge mod with relentless zombies that dig, pillar and bridge to you, plus nightly hordes and blood moons.</p>
+          <ul class="chips"><li>Forge 1.20.1</li><li>Java 17</li><li>Server-side</li><li>Hordes + blood moons</li></ul>
           <div class="links"><button type="button" class="btn" data-det="azs">Details</button></div>
         </div>
       </article>
@@ -567,8 +571,62 @@ TEAM
 Arcline Studios: game design, programming, UI and art direction.
 
 All rights to the game belong to the commissioning client.</pre></template>
-<template id="d-azs" data-title="Adaptive Zombie Survival"><p>A Minecraft Forge mod for 1.20.1 (Java 17) that makes zombies fight their way to you. When a path is blocked they dig through blocks, they break doors, and when you are above them they pillar up to reach you, while the horde keeps tracking the player.</p>
-<p>It runs on the server side. Still in development.</p></template>
+<template id="d-azs" data-title="Adaptive Zombie Survival · Minecraft mod"><p>Adaptive Zombie Survival is a Minecraft 1.20.1 Forge mod that makes zombies relentless. It runs on the server only, so players can join with a normal unmodded client. In single player, install it like any other mod.</p>
+<h4>Zombies that don't give up</h4>
+<p>Vanilla zombies walk toward you and get stuck behind the first wall. These zombies work the problem instead:</p>
+<ul>
+<li>They break through walls, and harder blocks take longer.</li>
+<li>They dig down when you hide below them.</li>
+<li>They build cobblestone pillars when you're above them, all the way up to the world's height limit if needed.</li>
+<li>They bridge across gaps once they reach your level.</li>
+<li>They break closed wooden doors and cross water moats.</li>
+<li>Nearby zombies share a route map, so a group finds the weakest side of your base instead of all hitting the same wall.</li>
+<li>Zombies far from any player think less often, so the server stays fast even with hundreds of them around.</li>
+</ul>
+<h4>The nightly horde</h4>
+<p>Every night a horde comes for you. It starts small on the first night and grows to full size by night seven: up to 400 zombies a night, with at most 200 alive at once. They spawn in a ring around players and disappear at sunrise without dropping loot. Hordes only come in the overworld, never on Peaceful, and not when mob spawning is turned off.</p>
+<h4>Blood moons</h4>
+<p>Every third night is a blood moon. Twice as many zombies come, and they move faster, break blocks faster, and wear armor. Special zombies join the attack:</p>
+<ul>
+<li><b>Brutes</b> hit hard.</li>
+<li><b>Runners</b> are fast.</li>
+<li>Each group is led by a <b>Captain</b> carrying a banner.</li>
+</ul>
+<p>Special zombies have coloured names and particle effects, and you can't sleep through a blood moon.</p>
+<h4>Optional extras</h4>
+<p>These start off and can be switched on in the config:</p>
+<ul>
+<li><b>Tool zombies</b> carry pickaxes and axes and break blocks faster.</li>
+<li><b>Sappers</b> blow up blocks around them. The blast hurts only blocks, and a sapper killed before it explodes is defused.</li>
+<li><b>Hunting</b> lets zombies notice and track players from further away.</li>
+</ul>
+<h4>Protecting builds</h4>
+<ul>
+<li>With the <code>mobGriefing</code> gamerule off, zombies break and place nothing.</li>
+<li>Spawn protection is respected.</li>
+<li>Claim mods that use Forge's block-protection events can stop zombies from touching claimed land.</li>
+<li>You can list blocks zombies must never break.</li>
+</ul>
+<h4>Configuration</h4>
+<p>Every feature has its own switch in the world's <code>serverconfig/azs-server.toml</code> file. A new world gets the default settings. An existing world keeps whatever it saved, so after an update, change the settings by hand or delete the file to get the new defaults.</p>
+<h4>Admin commands</h4>
+<p>Operators can use <code>/azs</code> to test things quickly:</p>
+<ul>
+<li><code>/azs status</code> shows the main switches and the night counter.</li>
+<li><code>/azs set</code> changes a switch.</li>
+<li><code>/azs night</code> starts or ends a normal or blood moon night.</li>
+<li><code>/azs spawn</code> and <code>/azs horde</code> spawn zombies.</li>
+<li><code>/azs clear</code> removes all AZS zombies.</li>
+<li><code>/azs hut</code> builds a small test hut around you.</li>
+</ul>
+<h4>Requirements</h4>
+<ul>
+<li>Minecraft 1.20.1</li>
+<li>Forge 47.2.0 or newer</li>
+<li>Java 17</li>
+</ul>
+<h4>License</h4>
+<p>The mod is free to use but not for commercial use. All rights reserved.</p></template>
 
 <dialog id="lb" aria-label="Screenshot">
   <div class="bar"><span id="lbcap"></span><span class="nav"><button type="button" id="lbp" aria-label="Previous">‹</button><span class="cnt" id="lbn"></span><button type="button" id="lbnx" aria-label="Next">›</button><button type="button" id="lbx">Close ✕</button></span></div>
