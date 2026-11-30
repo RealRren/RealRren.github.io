@@ -134,6 +134,11 @@ p{margin:0 0 14px;color:#b9beba;max-width:62ch}
 #lb .nav{display:flex;align-items:center;gap:6px}
 #lb .cnt{font:500 12px "JetBrains Mono",monospace;color:#5d635e;min-width:44px;text-align:center}
 #lb img{margin:0 auto}
+.phones{display:flex!important;align-items:center;justify-content:center;gap:4%;padding:7% 5%;background:radial-gradient(ellipse at 50% 60%,#12305a 0%,#0a1628 45%,#000 85%)!important}
+.phones img{width:27%!important;height:auto!important;object-fit:contain!important;border-radius:14px;border:1px solid #2a3b55;box-shadow:0 18px 40px #000a}
+.phones img:nth-child(2){width:31%!important;transform:translateY(-4%)}
+.feature:hover .phones img:nth-child(1){transform:rotate(-2deg)}.feature:hover .phones img:nth-child(3){transform:rotate(2deg)}
+.phones img{transition:transform .5s}
 /* services */
 .svc{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #1a1e1b;border-bottom:1px solid #1a1e1b}
 .svc div{padding:26px 20px 28px;border-right:1px solid #1a1e1b}
@@ -263,6 +268,29 @@ footer.end a{color:var(--dim);text-decoration:none}footer.end a:hover{color:var(
         <div class="links">
           <button type="button" class="btn go" id="csopen">Case study</button>
           <button type="button" class="btn" data-gal="ledger">Screenshots</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="card feature rv">
+      <a class="shot phones" href="#" data-gal="cms" aria-label="See Career Market Simulator screenshots">
+        <img src="img/cms/explore.webp" width="540" height="1169" loading="lazy" alt="Explore screen listing careers with job-ad trend lines">
+        <img src="img/cms/welcome.webp" width="540" height="1169" loading="lazy" alt="Career Market Simulator welcome screen">
+        <img src="img/cms/market-trends.webp" width="540" height="1168" loading="lazy" alt="Market trends chart of online job ads with a forecast">
+      </a>
+      <div class="txt">
+        <span class="tag"><span class="dot"></span>Mobile app · iOS &amp; Android</span>
+        <h3>Career Market Simulator</h3>
+        <p>A mobile app for students: see where the jobs are, check your skills against a career, and plan what to learn next.</p>
+        <p>It explores 40 careers with official job-ad figures for Australia and New Zealand and a simple forecast. A skill-gap roadmap shows what to learn first, a "what if" simulator shows how your match changes, and a skill finder reads your CV. It works offline and without an account.</p>
+        <div class="stats">
+          <div><b>40</b><span>careers across IT, business, engineering, science</span></div>
+          <div><b>1,700+</b><span>skills from the ESCO classification</span></div>
+          <div><b>Offline</b><span>no account needed; optional sign-in syncs</span></div>
+        </div>
+        <ul class="chips"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Supabase</li><li>Python</li><li>Jest</li></ul>
+        <div class="links">
+          <button type="button" class="btn" data-gal="cms">Screenshots</button>
         </div>
       </div>
     </article>
@@ -677,6 +705,7 @@ else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isInter
 const GAL = {
   nexora: [["home-dark-1920","Home, dark theme"],["editor","Document editor"],["editor-dark","Document editor, dark theme"],["library","Library of saved documents"],["library-dark","Library, dark theme"],["quotation","Quotation (PDF output)"],["proforma-invoice","Pro forma invoice (PDF output)"],["tax-invoice","Tax invoice (PDF output)"],["delivery-note","Delivery note (PDF output)"]].map(([f,c]) => ["img/nexora/"+f+".webp","Nexora Engine · "+c+" · demo data"]),
   ledger: [["picker-dark","Item picker with the AI's options"],["picker-light","Item picker, light theme"],["items-dark","Items catalogue: price, cost, profit, stock"],["items-light","Items catalogue, light theme"],["remove-dark","Quote builder"],["remove-light","Quote builder with open questions, light theme"]].map(([f,c]) => ["img/ledger/"+f+".webp","Ledger Line · "+c+" · demo data"]),
+  cms: [["welcome","Welcome"],["explore","Explore careers"],["market-trends","Market trends with a forecast"],["skill-gap","Skill-gap roadmap"]].map(([f,c]) => ["img/cms/"+f+".webp","Career Market Simulator (mobile app) · "+c]),
   pyromax: [["img/pyromax-hero.webp","Pyromax · home page (client project: other pages stay private)"]]
 };
 const lb = $("lb"); let gal = [], gi = 0;
