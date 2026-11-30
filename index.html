@@ -215,7 +215,7 @@ footer.end a{color:var(--dim);text-decoration:none}footer.end a:hover{color:var(
 @media(max-width:900px){.act{grid-template-columns:1fr}.act .wide{grid-column:auto}.feature,.feature.rev{grid-template-columns:1fr}.feature.rev .shot{order:0;border-left:0}.feature .shot{border-right:0;border-bottom:1px solid #1a1e1b;aspect-ratio:16/9}
   .grid3{grid-template-columns:1fr}.svc{grid-template-columns:1fr 1fr}.svc div{border-bottom:1px solid #1a1e1b}.svc div:nth-child(2n){border-right:0}
   .about{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}.gal .w2,.gal .w4{grid-column:span 2}}
-@media(max-width:600px){.term{font-size:10.5px;padding:14px}dialog .bar{flex-wrap:wrap;padding:8px 8px 8px 12px;font-size:11.5px;row-gap:6px}#lb .nav{margin-left:auto}.grid3 .vis:has(.term){aspect-ratio:5/4}nav ul{display:flex;gap:16px}nav ul li:nth-child(3){display:none}.logo .nm{display:none}nav a{font-size:14px}.hire{padding:8px 14px!important}
+@media(max-width:600px){.term{font-size:10.5px;padding:14px}dialog .bar{flex-wrap:wrap;padding:8px 8px 8px 12px;font-size:11.5px;row-gap:6px}#lb .nav{margin-left:auto}.grid3 .vis:has(.term){aspect-ratio:5/4}nav ul{display:flex;gap:16px}nav ul li:nth-child(2),nav ul li:nth-child(4){display:none}.logo .nm{display:none}nav a{font-size:14px}.hire{padding:8px 14px!important}
   .svc{grid-template-columns:1fr}.svc div{border-right:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
@@ -232,8 +232,9 @@ footer.end a{color:var(--dim);text-decoration:none}footer.end a:hover{color:var(
       <span class="nm">Chandima Himal</span>
     </a>
     <ul>
-      <li><a href="#work">Work</a></li>
       <li><a href="#about">About</a></li>
+      <li><a href="#build">What I build</a></li>
+      <li><a href="#work">Work</a></li>
       <li><a href="#activity">Activity</a></li>
       <li><a class="hire" href="#contact">Hire me</a></li>
     </ul>
@@ -252,6 +253,50 @@ footer.end a{color:var(--dim);text-decoration:none}footer.end a:hover{color:var(
     <button id="replay" type="button">Replay intro</button>
   </div>
 </main>
+
+<section class="sec" id="about" aria-labelledby="about-h">
+  <div class="wrap">
+    <p class="cmd rv">whoami</p>
+    <h2 class="chrome rv" id="about-h">About me</h2>
+    <div class="about">
+      <div class="rv">
+        <p class="lead">I'm <em>Chandima Himal</em>, and my online nickname is <em>RealRren</em>. I'm a computer science undergraduate at <em>NSBM Green University</em>, a software developer in Sri Lanka, and lead at <em>Arcline Studios</em>.</p>
+        <p>I take projects from the first idea to the release: desktop and mobile apps, websites for clients, games and Minecraft mods. I like building the whole thing myself, from the database to the last pixel, and shipping software people actually use.</p>
+        <div class="stack">
+          <h4>Languages</h4>
+          <ul class="chips"><li>TypeScript</li><li>JavaScript</li><li>Rust</li><li>Java</li><li>C#</li><li>C++</li><li>C</li><li>Python</li><li>GDScript</li></ul>
+          <h4>Frameworks &amp; engines</h4>
+          <ul class="chips"><li>React</li><li>React Native</li><li>Expo</li><li>Electron</li><li>Tauri</li><li>Node.js</li><li>Vite</li><li>Godot</li><li>Unreal</li><li>Forge</li></ul>
+          <h4>Data &amp; hosting</h4>
+          <ul class="chips"><li>Supabase</li><li>PostgreSQL</li><li>Cloudflare Pages</li><li>GitHub Actions</li></ul>
+        </div>
+      </div>
+      <pre class="yaml card rv" aria-label="A few facts about me"><span class="c"># decrypt --file secret_dev_files.enc</span>
+<span class="k">current_mission:</span> shipping apps from idea → release
+<span class="k">favorite_combo:</span>  Rust backend + TypeScript (Tauri)
+<span class="k">game_genres:</span>     survival, zombies, systems-heavy
+<span class="k">debug_method:</span>    console.log() until it confesses
+<span class="k">fuel:</span>            coffee + music
+<span class="k">fun_fact:</span>        my best work is still in private repos
+<span class="k">based_in:</span>        Sri Lanka 🇱🇰
+<span class="k">status:</span>          <span style="color:#00ff41">open for freelance ●</span></pre>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="build" aria-labelledby="build-h">
+  <div class="wrap">
+    <p class="cmd rv">./services --list</p>
+    <h2 class="chrome rv" id="build-h">What I build</h2>
+    <div class="svc rv">
+      <div><span class="n">01</span><h3>Desktop apps</h3><p>Windows tools that people work in all day. Electron or Tauri, with sync and accounts.</p></div>
+      <div><span class="n">02</span><h3>Mobile apps</h3><p>React Native and Expo apps backed by Supabase.</p></div>
+      <div><span class="n">03</span><h3>Websites</h3><p>Fast, hand-built business sites, hosted on Cloudflare or GitHub Pages.</p></div>
+      <div><span class="n">04</span><h3>Games</h3><p>Godot and Unreal projects, from prototype to playable.</p></div>
+      <div><span class="n">05</span><h3>Minecraft mods</h3><p>Forge mods in Java, with server-side gameplay systems.</p></div>
+    </div>
+  </div>
+</section>
 
 <section class="sec" id="work" aria-labelledby="work-h">
   <div class="wrap">
@@ -357,50 +402,6 @@ footer.end a{color:var(--dim);text-decoration:none}footer.end a:hover{color:var(
         </div>
       </article>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="build" aria-labelledby="build-h">
-  <div class="wrap">
-    <p class="cmd rv">./services --list</p>
-    <h2 class="chrome rv" id="build-h">What I build</h2>
-    <div class="svc rv">
-      <div><span class="n">01</span><h3>Desktop apps</h3><p>Windows tools that people work in all day. Electron or Tauri, with sync and accounts.</p></div>
-      <div><span class="n">02</span><h3>Mobile apps</h3><p>React Native and Expo apps backed by Supabase.</p></div>
-      <div><span class="n">03</span><h3>Websites</h3><p>Fast, hand-built business sites, hosted on Cloudflare or GitHub Pages.</p></div>
-      <div><span class="n">04</span><h3>Games</h3><p>Godot and Unreal projects, from prototype to playable.</p></div>
-      <div><span class="n">05</span><h3>Minecraft mods</h3><p>Forge mods in Java, with server-side gameplay systems.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="about" aria-labelledby="about-h">
-  <div class="wrap">
-    <p class="cmd rv">whoami</p>
-    <h2 class="chrome rv" id="about-h">About</h2>
-    <div class="about">
-      <div class="rv">
-        <p class="lead">I'm <em>Chandima Himal</em>. People call me Chandima or Himal, and online I'm RealRren. I'm a software developer in Sri Lanka and lead at <em>Arcline Studios</em>.</p>
-        <p>I take projects from the first idea to the release: desktop and mobile apps, websites for clients, games and Minecraft mods. I like building the whole thing myself, from the database to the last pixel, and shipping software people actually use.</p>
-        <div class="stack">
-          <h4>Languages</h4>
-          <ul class="chips"><li>TypeScript</li><li>JavaScript</li><li>Rust</li><li>Java</li><li>C#</li><li>C++</li><li>C</li><li>Python</li><li>GDScript</li></ul>
-          <h4>Frameworks &amp; engines</h4>
-          <ul class="chips"><li>React</li><li>React Native</li><li>Expo</li><li>Electron</li><li>Tauri</li><li>Node.js</li><li>Vite</li><li>Godot</li><li>Unreal</li><li>Forge</li></ul>
-          <h4>Data &amp; hosting</h4>
-          <ul class="chips"><li>Supabase</li><li>PostgreSQL</li><li>Cloudflare Pages</li><li>GitHub Actions</li></ul>
-        </div>
-      </div>
-      <pre class="yaml card rv" aria-label="A few facts about me"><span class="c"># decrypt --file secret_dev_files.enc</span>
-<span class="k">current_mission:</span> shipping apps from idea → release
-<span class="k">favorite_combo:</span>  Rust backend + TypeScript (Tauri)
-<span class="k">game_genres:</span>     survival, zombies, systems-heavy
-<span class="k">debug_method:</span>    console.log() until it confesses
-<span class="k">fuel:</span>            coffee + music
-<span class="k">fun_fact:</span>        my best work is still in private repos
-<span class="k">based_in:</span>        Sri Lanka 🇱🇰
-<span class="k">status:</span>          <span style="color:#00ff41">open for freelance ●</span></pre>
     </div>
   </div>
 </section>
