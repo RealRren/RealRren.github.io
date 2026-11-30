@@ -150,6 +150,7 @@ p{margin:0 0 14px;color:#b9beba;max-width:62ch}
 .gh::before{content:"//";color:#3f8f50}
 .lead+.grid3{margin-top:clamp(14px,2vw,22px)}
 .grp .grid3{margin-top:0}
+.grp .grid3+.rv{margin-top:clamp(14px,2vw,22px)}
 .grp .lead+.grid3{margin-top:clamp(14px,2vw,22px)}
 .grid3 .txt{display:flex;flex-direction:column;flex:1}
 .grid3 .txt .d{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3.1em}
@@ -309,7 +310,7 @@ footer.end a{color:var(--dim);text-decoration:none}footer.end a:hover{color:var(
       <button type="button" data-f="games" aria-pressed="false">Games &amp; mods</button>
     </div>
     <div class="grp" data-grp="apps">
-      <p class="gh rv"><span>Apps</span><em>3</em></p>
+      <p class="gh rv"><span>Apps</span><em>4</em></p>
       <div class="lead rv">
 <article class="card feature">
       <a class="shot" href="#" data-gal="nexora" aria-label="See Nexora Engine screenshots">
@@ -350,6 +351,22 @@ footer.end a{color:var(--dim);text-decoration:none}footer.end a:hover{color:var(
           <div class="links"><button type="button" class="btn" data-det="cms">Details</button><button type="button" class="btn" data-gal="cms">Screenshots</button></div>
         </div>
       </article>
+      </div>
+      <div class="rv">
+<article class="card feature rev">
+      <a class="shot" href="#" data-gal="devhub" aria-label="See DEVHUB screenshots">
+        <img src="img/devhub/command-center.webp" width="1444" height="764" loading="lazy" alt="DEVHUB command center with live project stats">
+      </a>
+      <div class="txt">
+        <span class="tag"><span class="dot"></span>Desktop app · personal tool</span>
+        <h3>DEVHUB</h3>
+        <p>A Windows control center I built to manage my personal AI tools and every software project on my PC from one screen.</p>
+        <p>It shows what needs my attention, keeps every change behind my approval, runs commands only through approved profiles, and guards my PC and accounts with Game Guard and Account Watch.</p>
+        <div class="stats"><div><b>760+</b><span>Rust tests</span></div><div><b>420+</b><span>front-end tests</span></div><div><b>Android</b><span>phone companion app</span></div></div>
+        <ul class="chips"><li>Tauri 2</li><li>Rust</li><li>React + TypeScript</li><li>SQLite</li></ul>
+        <div class="links"><button type="button" class="btn go" data-det="devhub">Details</button><button type="button" class="btn" data-gal="devhub">Screenshots</button></div>
+      </div>
+    </article>
       </div>
     </div>
     <div class="grp" data-grp="client">
@@ -573,6 +590,24 @@ TEAM
 Arcline Studios: game design, programming, UI and art direction.
 
 All rights to the game belong to the commissioning client.</pre></template>
+<template id="d-devhub" data-title="DEVHUB · desktop app"><p>A Windows desktop control center I built to manage my personal AI tools and all the software projects on my PC. It shows what needs my attention, where each project stands, and keeps everything those tools do safe and in my control.</p>
+<h4>What it does</h4>
+<ul>
+<li><b>Command Center:</b> one live page for every project: what needs me right now, what's running, open pull requests and a health check (failed runs, sync status, security alerts).</li>
+<li><b>Workspaces and folders:</b> every Git repo on the PC is registered and grouped into workspaces. DEVHUB scans each for tasks, reports and Git status, and fetches in the background at low priority.</li>
+<li><b>Task queue:</b> tasks are read straight from the files in each repo, so the list always matches what's on the main branch.</li>
+<li><b>Review inbox:</b> nothing an AI tool sends is written to a repo until I approve it, and every write is checked against the version it last read, so nothing is silently overwritten.</li>
+<li><b>Safe command runner:</b> tools can only run commands through profiles I've approved: a program plus fixed arguments, never a shell. Runs can be hidden on a separate desktop, with "kill process tree" and a timeout.</li>
+<li><b>Engine templates:</b> ready-made run profiles for Godot, Unreal and Node projects.</li>
+<li><b>Game Guard:</b> runs games as a separate locked-down Windows user that can't read my browsers, chat apps, SSH keys or code. A watchdog flags stealer behaviour (reading browser passwords or cookies, opening bait files, contacting data-dump sites, adding startup entries) and can freeze and kill the process.</li>
+<li><b>Account Watch:</b> read-only checks on GitHub and Cloudflare for new keys, tokens, members, webhooks or logins I didn't make. Pushes are scanned for secrets before they leave the PC.</li>
+<li><b>Remote access:</b> a small Cloudflare Worker relay with per-device keys that can be rotated and revoked.</li>
+<li><b>Phone app:</b> an Android companion for status and approvals.</li>
+</ul>
+<h4>Built with</h4>
+<ul class="chips"><li>Tauri 2</li><li>Rust</li><li>React</li><li>TypeScript</li><li>SQLite</li><li>Git CLI</li><li>Windows API</li><li>Cloudflare Workers</li><li>React Native</li></ul>
+<div class="stats"><div><b>760+</b><span>Rust tests</span></div><div><b>420+</b><span>front-end tests</span></div><div><b>Windows</b><span>desktops, job objects, ACLs, Credential Manager</span></div></div>
+<p class="note">Screenshots are partly blurred to keep project names and folders private.</p></template>
 <template id="d-azs" data-title="Adaptive Zombie Survival · Minecraft mod"><p>Adaptive Zombie Survival is a Minecraft 1.20.1 Forge mod that makes zombies relentless. It runs on the server only, so players can join with a normal unmodded client. In single player, install it like any other mod.</p>
 <h4>Zombies that don't give up</h4>
 <p>Vanilla zombies walk toward you and get stuck behind the first wall. These zombies work the problem instead:</p>
@@ -791,6 +826,7 @@ const GAL = {
   nexora: [["home-dark-1920","Home, dark theme"],["editor","Document editor"],["editor-dark","Document editor, dark theme"],["library","Library of saved documents"],["library-dark","Library, dark theme"],["quotation","Quotation (PDF output)"],["proforma-invoice","Pro forma invoice (PDF output)"],["tax-invoice","Tax invoice (PDF output)"],["delivery-note","Delivery note (PDF output)"]].map(([f,c]) => ["img/nexora/"+f+".webp","Nexora Engine · "+c+" · demo data"]),
   ledger: [["picker-dark","Item picker with the AI's options"],["picker-light","Item picker, light theme"],["items-dark","Items catalogue: price, cost, profit, stock"],["items-light","Items catalogue, light theme"],["remove-dark","Quote builder"],["remove-light","Quote builder with open questions, light theme"]].map(([f,c]) => ["img/ledger/"+f+".webp","Ledger Line · "+c+" · demo data"]),
   cms: [["welcome","Welcome"],["explore","Explore careers"],["market-trends","Market trends with a forecast"],["skill-gap","Skill-gap roadmap"]].map(([f,c]) => ["img/cms/"+f+".webp","Career Market Simulator (mobile app) · "+c]),
+  devhub: [["command-center","Command Center"],["workspaces","Workspaces"],["folders","Folders"],["task-queue","Task queue"],["review","Review inbox"]].map(([f,c]) => ["img/devhub/"+f+".webp","DEVHUB · "+c+" (private details blurred)"]),
   pyromax: [["img/pyromax-hero.webp","Pyromax · home page (client project: other pages stay private)"]]
 };
 const lb = $("lb"); let gal = [], gi = 0;
