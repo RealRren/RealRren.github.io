@@ -1,0 +1,81 @@
+LEDGER LINE
+Multi-agent AI quoting system for a manufacturer
+Innodata AI Catalyst '26 (University Track), Team Ledger Line, NSBM Green University
+November 2026
+
+ROLE
+Team lead. I designed and built the whole system: architecture, agents, checks,
+web interface, benchmark and tests.
+
+THE PROBLEM
+A manufacturer's quoting desk gets requests for quotation (RFQs) by email, Excel
+or PDF. Someone has to read each one, find every item in the catalogue, price it,
+check stock and lead times, and get the quote approved. Done by hand, it is slow and
+easy to get wrong. In our timed sessions, people took 12 to 109 minutes per quote
+(median 54), and one of five quotes had a wrong total.
+
+WHAT I BUILT
+Six agents on one message bus turn a free-form RFQ into a priced, checked quote,
+and a person approves it.
+
+  1. Intake (AI)        reads the email, Excel or PDF and breaks it into item lines
+  2. Matcher (AI)       matches each line to the catalogue from code-found candidates,
+                        and can search the catalogue once per line
+  3. Pricing (code)     prices each line from the price list and quote rules
+  4. Stock (code)       checks stock and lead time, suggests substitutes, and costs
+                        made-to-order items from their bills of materials, routing
+                        hours and work-centre rates
+  5. Margin Guard (code) runs its own price audit and an attribute check (size,
+                        rating, kind of item), sends a line back once when they
+                        disagree, and sets the approval route
+  6. Reviewer (AI)      sends unsure picks back for another look
+
+A person then approves the quote. Large quotes, low margins, customer mismatches
+and prices that can't be reproduced all need a manager, who confirms with a PIN.
+Code also checks quantities and units against the customer's own wording, and the
+line count. Any mismatch becomes a blocking question for a person, not a silent
+guess.
+
+Every message, tool call and model call is recorded in a trace, so each quote
+can be explained step by step.
+
+RESULTS (all produced by code, replayable from a response cache with no API key)
+  - 90 generated test RFQs: 97.75 % of quotes fully exact. A fair single-prompt
+    baseline scored about the same, so this set is too easy to tell the systems apart.
+  - 10 held-out RFQs written by a person: the multi-agent pipeline was 20 to 30
+    points ahead of the single-prompt baselines (40-50 % fully exact vs 20 %).
+    Ten requests is evidence, not proof.
+  - Planted wrong item picks: 28 of 28 caught. Planted price faults: 80 of 80
+    caught, with 0 false alarms in 40 clean controls.
+  - A judge can rerun the headline benchmark with one command, offline and with no
+    key, and get the same number.
+
+FEATURES
+  - Local web interface: live agent view, quote builder, approval screen,
+    side-by-side comparison
+  - Excel and PDF RFQs in; PDF and Excel quotes out; catalogue import
+  - Approval routing with a manager PIN, lockout and weak-PIN refusal
+  - Secret redaction in logs, input validation, and an offline practice mode
+  - Automated test suite, plus a benchmark comparing single-agent and code-only
+    baselines with 95 % confidence intervals
+
+TECH
+Python, Google Gemini (gemini-3.5-flash-lite) with a response cache, a custom
+agent framework (message bus, shared state, traces, tools), pytest, and a
+local web UI.
+
+HOW I WORKED
+I ran the project as a spec-driven loop. I wrote numbered specs, an AI coding
+agent implemented each one on its own branch with its own pull request, and every
+PR was reviewed (tests rerun and benchmark numbers byte-compared) before merging.
+Outside reviewers scored frozen snapshots of the code, and I fixed the holes they
+found. All models and AI coding tools used are declared in the project
+documentation, as the competition required.
+
+WHAT I LEARNED
+  - Benchmark honestly: a fair baseline and a held-out set written by a person
+    showed where the agents really help (hard free-form requests and independent
+    checks) and where they don't (easy, word-for-word requests).
+  - Put the arithmetic and the checks in code, and use the AI only for reading
+    language.
+  - Make every number reproducible, so anyone can check it.

@@ -116,6 +116,15 @@ p{margin:0 0 14px;color:#b9beba;max-width:62ch}
 .grid3 .card:hover .lunar img{transform:rotate(-4deg) scale(1.04);transition:transform .5s}
 #rm{width:min(680px,94vw)}
 #rm pre{margin:0;padding:6px 20px 22px;max-height:calc(92vh - 60px);overflow:auto;font:500 13px/1.7 "JetBrains Mono",monospace;color:#9dffb0;white-space:pre-wrap}
+.feature+.feature{margin-top:clamp(14px,2vw,22px)}
+.feature.rev{grid-template-columns:1fr 1.35fr}
+.feature.rev .shot{order:2;border-right:0;border-left:1px solid #1a1e1b}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 4px}
+.stats div{border:1px solid #1d3a24;background:#07130a;border-radius:10px;padding:12px 12px 10px}
+.stats b{display:block;font:600 clamp(18px,1.8vw,22px)/1.1 "JetBrains Mono",monospace;color:var(--g)}
+.stats span{display:block;font-size:12.5px;line-height:1.35;color:var(--dim);margin-top:6px}
+#cs{width:min(760px,94vw)}
+#cs pre{margin:0;padding:6px 20px 22px;max-height:calc(92vh - 60px);overflow:auto;font:500 13px/1.65 "JetBrains Mono",monospace;color:#9dffb0;white-space:pre-wrap}
 /* services */
 .svc{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #1a1e1b;border-bottom:1px solid #1a1e1b}
 .svc div{padding:26px 20px 28px;border-right:1px solid #1a1e1b}
@@ -163,7 +172,7 @@ footer.end a{color:var(--dim);text-decoration:none}footer.end a:hover{color:var(
 /* reveal on scroll */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
-@media(max-width:900px){.feature{grid-template-columns:1fr}.feature .shot{border-right:0;border-bottom:1px solid #1a1e1b;aspect-ratio:16/9}
+@media(max-width:900px){.feature,.feature.rev{grid-template-columns:1fr}.feature.rev .shot{order:0;border-left:0}.feature .shot{border-right:0;border-bottom:1px solid #1a1e1b;aspect-ratio:16/9}
   .grid3{grid-template-columns:1fr}.svc{grid-template-columns:1fr 1fr}.svc div{border-bottom:1px solid #1a1e1b}.svc div:nth-child(2n){border-right:0}
   .about{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}.gal .w2,.gal .w4{grid-column:span 2}}
 @media(max-width:600px){nav ul{display:flex;gap:16px}nav ul li:nth-child(3){display:none}.logo .nm{display:none}nav a{font-size:14px}.hire{padding:8px 14px!important}
@@ -223,6 +232,28 @@ footer.end a{color:var(--dim);text-decoration:none}footer.end a:hover{color:var(
           <a class="btn go" href="https://nexoraengine.xyz" target="_blank" rel="noopener">Visit site ↗</a>
           <a class="btn" href="https://github.com/RealRren/nexora-engine" target="_blank" rel="noopener">GitHub ↗</a>
           <a class="btn" href="#showcase" data-tab="nexora">Screenshots</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card feature rev rv">
+      <a class="shot" href="#showcase" data-tab="ledger" aria-label="See Ledger Line screenshots">
+        <img src="img/ledger/picker-dark.webp" width="1280" height="680" loading="lazy" alt="Ledger Line quote builder with the item picker open, showing the AI&#39;s suggested catalogue matches">
+      </a>
+      <div class="txt">
+        <span class="tag"><span class="dot"></span>AI system · Innodata AI Catalyst '26</span>
+        <h3>Ledger Line</h3>
+        <p>A multi-agent AI quoting desk for a manufacturer. It reads a customer's request by email, Excel or PDF, then matches every item to the catalogue, prices it, checks stock and margins and hands a checked quote to a person for approval.</p>
+        <p>I led Team Ledger Line (NSBM Green University) and designed and built the whole system. The AI only reads language; all the arithmetic and checks run in code, and every number can be replayed offline.</p>
+        <div class="stats">
+          <div><b>28/28</b><span>planted wrong item picks caught</span></div>
+          <div><b>80/80</b><span>price faults caught, 0 false alarms</span></div>
+          <div><b>+20–30</b><span>points over single-prompt AI on hand-written requests</span></div>
+        </div>
+        <ul class="chips"><li>Python</li><li>Google Gemini</li><li>6 agents</li><li>pytest</li></ul>
+        <div class="links">
+          <button type="button" class="btn go" id="csopen">Case study</button>
+          <a class="btn" href="#showcase" data-tab="ledger">Screenshots</a>
         </div>
       </div>
     </article>
@@ -332,6 +363,7 @@ footer.end a{color:var(--dim);text-decoration:none}footer.end a:hover{color:var(
     <h2 class="chrome rv" id="show-h">Showcase</h2>
     <div class="tabs rv" role="tablist" aria-label="Project">
       <button type="button" role="tab" id="t-nexora" aria-controls="g-nexora" aria-selected="true">Nexora Engine</button>
+      <button type="button" role="tab" id="t-ledger" aria-controls="g-ledger" aria-selected="false">Ledger Line</button>
       <button type="button" role="tab" id="t-pyromax" aria-controls="g-pyromax" aria-selected="false">Pyromax Engineering</button>
     </div>
     <div class="gal rv" id="g-nexora" role="tabpanel" aria-labelledby="t-nexora">
@@ -344,11 +376,19 @@ footer.end a{color:var(--dim);text-decoration:none}footer.end a:hover{color:var(
       <button type="button" class="doc" data-cap="Tax invoice (PDF output)"><img src="img/nexora/tax-invoice.webp" loading="lazy" alt="Tax invoice PDF"><figcaption>Tax invoice</figcaption></button>
       <button type="button" class="doc" data-cap="Delivery note (PDF output)"><img src="img/nexora/delivery-note.webp" loading="lazy" alt="Delivery note PDF"><figcaption>Delivery note</figcaption></button>
     </div>
+    <div class="gal rv" id="g-ledger" role="tabpanel" aria-labelledby="t-ledger" hidden>
+      <button type="button" class="w2" data-cap="Ledger Line item picker with the AI&#39;s options, dark theme"><img src="img/ledger/picker-dark.webp" loading="lazy" alt="Ledger Line item picker with the AI&#39;s options, dark theme"><figcaption>Item picker · dark</figcaption></button>
+      <button type="button" class="w2" data-cap="Ledger Line item picker, light theme"><img src="img/ledger/picker-light.webp" loading="lazy" alt="Ledger Line item picker, light theme"><figcaption>Item picker · light</figcaption></button>
+      <button type="button" class="w2" data-cap="Ledger Line items catalogue with price, cost, profit and stock, dark theme"><img src="img/ledger/items-dark.webp" loading="lazy" alt="Ledger Line items catalogue with price, cost, profit and stock, dark theme"><figcaption>Catalogue · dark</figcaption></button>
+      <button type="button" class="w2" data-cap="Ledger Line items catalogue, light theme"><img src="img/ledger/items-light.webp" loading="lazy" alt="Ledger Line items catalogue, light theme"><figcaption>Catalogue · light</figcaption></button>
+      <button type="button" class="w2" data-cap="Quote builder asking to confirm removing a line, dark theme"><img src="img/ledger/remove-dark.webp" loading="lazy" alt="Quote builder asking to confirm removing a line, dark theme"><figcaption>Quote builder · dark</figcaption></button>
+      <button type="button" class="w2" data-cap="Quote builder with open questions for the person, light theme"><img src="img/ledger/remove-light.webp" loading="lazy" alt="Quote builder with open questions for the person, light theme"><figcaption>Quote builder · light</figcaption></button>
+    </div>
     <div class="gal rv" id="g-pyromax" role="tabpanel" aria-labelledby="t-pyromax" hidden>
       <button type="button" class="w4" data-cap="Pyromax home page on desktop and phone"><img src="img/pyromax-hero.webp" loading="lazy" alt="Pyromax home page on desktop and phone"></button>
       <button type="button" class="w4" data-cap="Services, projects and contact pages"><img src="img/pyromax-pages.webp" loading="lazy" alt="Pyromax services, projects and contact pages"></button>
     </div>
-    <p class="note">All Nexora screenshots use demo data.</p>
+    <p class="note">All Nexora and Ledger Line screenshots use demo data.</p>
   </div>
 </section>
 
@@ -373,6 +413,91 @@ footer.end a{color:var(--dim);text-decoration:none}footer.end a:hover{color:var(
     <a href="#top">Back to top ↑</a>
   </div>
 </footer>
+
+<dialog id="cs" aria-label="Ledger Line case study">
+  <div class="bar"><span>ledger-line/case-study.txt</span><span><a class="btn" style="min-height:40px" href="img/ledger/case-study.txt" target="_blank" rel="noopener">Open .txt</a> <button type="button" id="csx">Close ✕</button></span></div>
+  <pre>LEDGER LINE
+Multi-agent AI quoting system for a manufacturer
+Innodata AI Catalyst &#x27;26 (University Track), Team Ledger Line, NSBM Green University
+November 2026
+
+ROLE
+Team lead. I designed and built the whole system: architecture, agents, checks,
+web interface, benchmark and tests.
+
+THE PROBLEM
+A manufacturer&#x27;s quoting desk gets requests for quotation (RFQs) by email, Excel
+or PDF. Someone has to read each one, find every item in the catalogue, price it,
+check stock and lead times, and get the quote approved. Done by hand, it is slow and
+easy to get wrong. In our timed sessions, people took 12 to 109 minutes per quote
+(median 54), and one of five quotes had a wrong total.
+
+WHAT I BUILT
+Six agents on one message bus turn a free-form RFQ into a priced, checked quote,
+and a person approves it.
+
+  1. Intake (AI)        reads the email, Excel or PDF and breaks it into item lines
+  2. Matcher (AI)       matches each line to the catalogue from code-found candidates,
+                        and can search the catalogue once per line
+  3. Pricing (code)     prices each line from the price list and quote rules
+  4. Stock (code)       checks stock and lead time, suggests substitutes, and costs
+                        made-to-order items from their bills of materials, routing
+                        hours and work-centre rates
+  5. Margin Guard (code) runs its own price audit and an attribute check (size,
+                        rating, kind of item), sends a line back once when they
+                        disagree, and sets the approval route
+  6. Reviewer (AI)      sends unsure picks back for another look
+
+A person then approves the quote. Large quotes, low margins, customer mismatches
+and prices that can&#x27;t be reproduced all need a manager, who confirms with a PIN.
+Code also checks quantities and units against the customer&#x27;s own wording, and the
+line count. Any mismatch becomes a blocking question for a person, not a silent
+guess.
+
+Every message, tool call and model call is recorded in a trace, so each quote
+can be explained step by step.
+
+RESULTS (all produced by code, replayable from a response cache with no API key)
+  - 90 generated test RFQs: 97.75 % of quotes fully exact. A fair single-prompt
+    baseline scored about the same, so this set is too easy to tell the systems apart.
+  - 10 held-out RFQs written by a person: the multi-agent pipeline was 20 to 30
+    points ahead of the single-prompt baselines (40-50 % fully exact vs 20 %).
+    Ten requests is evidence, not proof.
+  - Planted wrong item picks: 28 of 28 caught. Planted price faults: 80 of 80
+    caught, with 0 false alarms in 40 clean controls.
+  - A judge can rerun the headline benchmark with one command, offline and with no
+    key, and get the same number.
+
+FEATURES
+  - Local web interface: live agent view, quote builder, approval screen,
+    side-by-side comparison
+  - Excel and PDF RFQs in; PDF and Excel quotes out; catalogue import
+  - Approval routing with a manager PIN, lockout and weak-PIN refusal
+  - Secret redaction in logs, input validation, and an offline practice mode
+  - Automated test suite, plus a benchmark comparing single-agent and code-only
+    baselines with 95 % confidence intervals
+
+TECH
+Python, Google Gemini (gemini-3.5-flash-lite) with a response cache, a custom
+agent framework (message bus, shared state, traces, tools), pytest, and a
+local web UI.
+
+HOW I WORKED
+I ran the project as a spec-driven loop. I wrote numbered specs, an AI coding
+agent implemented each one on its own branch with its own pull request, and every
+PR was reviewed (tests rerun and benchmark numbers byte-compared) before merging.
+Outside reviewers scored frozen snapshots of the code, and I fixed the holes they
+found. All models and AI coding tools used are declared in the project
+documentation, as the competition required.
+
+WHAT I LEARNED
+  - Benchmark honestly: a fair baseline and a held-out set written by a person
+    showed where the agents really help (hard free-form requests and independent
+    checks) and where they don&#x27;t (easy, word-for-word requests).
+  - Put the arithmetic and the checks in code, and use the AI only for reading
+    language.
+  - Make every number reproducible, so anyone can check it.</pre>
+</dialog>
 
 <dialog id="rm" aria-label="Lunar Launch 777 README">
   <div class="bar"><span>lunar-launch-777/README.txt</span><span><a class="btn" style="min-height:40px" href="img/lunar/README.txt" target="_blank" rel="noopener">Open .txt</a> <button type="button" id="rmx">Close ✕</button></span></div>
@@ -576,6 +701,10 @@ document.querySelectorAll(".gal button").forEach(b => b.addEventListener("click"
   const im = b.querySelector("img"); $("lbimg").src = im.src; $("lbimg").alt = im.alt; $("lbcap").textContent = b.dataset.cap; lb.showModal();
 }));
 $("lbx").addEventListener("click", () => lb.close());
+const cs = $("cs");
+$("csopen").addEventListener("click", () => cs.showModal());
+$("csx").addEventListener("click", () => cs.close());
+cs.addEventListener("click", e => { if (e.target === cs) cs.close(); });
 const rm = $("rm");
 $("rmopen").addEventListener("click", () => rm.showModal());
 $("rmx").addEventListener("click", () => rm.close());
