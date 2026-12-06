@@ -388,7 +388,7 @@ footer.end a{color:var(--dim);text-decoration:none}footer.end a:hover{color:var(
       </div>
     </div>
     <div class="grp" data-grp="games">
-      <p class="gh rv"><span>Games &amp; mods</span><em>2</em></p>
+      <p class="gh rv"><span>Games &amp; mods</span><em>3</em></p>
 
       <div class="grid3">
       <article class="card rv">
@@ -409,6 +409,16 @@ footer.end a{color:var(--dim);text-decoration:none}footer.end a:hover{color:var(
           <p class="d">A 5-reel, 9-line slot game in a neon space world, built in Godot to run in the browser on desktop and phones.</p>
           <ul class="chips"><li>Godot 4</li><li>GDScript</li><li>Web build</li><li>Desktop + mobile</li></ul>
           <div class="links"><button type="button" class="btn" data-det="lunar">Details</button></div>
+        </div>
+      </article>
+      <article class="card rv">
+        <a class="vis" href="#" data-gal="zombiecast" aria-label="See ZombieCast screenshots"><img src="img/zombiecast/lobby.webp" width="1600" height="900" loading="lazy" alt="ZombieCast multiplayer lobby: four player slots, two filled, over the map"></a>
+        <div class="txt">
+          <span class="tag"><span class="dot"></span>Strategy game · in testing</span>
+          <h3>ZombieCast</h3>
+          <p class="d">A 2D co-op zombie survival strategy game for up to 4 players. Claim land, build, command squads and hold out against the waves.</p>
+          <ul class="chips"><li>Godot 4.7</li><li>GDScript</li><li>Co-op up to 4</li><li>Online over UDP</li></ul>
+          <div class="links"><button type="button" class="btn" data-det="zombiecast">Details</button><button type="button" class="btn" data-gal="zombiecast">Screenshot</button></div>
         </div>
       </article>
       </div>
@@ -601,6 +611,20 @@ All rights to the game belong to the commissioning client.</pre></template>
 <ul class="chips"><li>Tauri 2</li><li>Rust</li><li>React</li><li>TypeScript</li><li>SQLite</li><li>Git CLI</li><li>Windows API</li><li>Cloudflare Workers</li><li>React Native</li></ul>
 <div class="stats"><div><b>760+</b><span>Rust tests</span></div><div><b>420+</b><span>front-end tests</span></div><div><b>Windows</b><span>desktops, job objects, ACLs, Credential Manager</span></div></div>
 <p class="note">Screenshots are partly blurred to keep project names and folders private.</p></template>
+<template id="d-zombiecast" data-title="ZombieCast · 2D multiplayer strategy"><p>A 2D top-down multiplayer zombie survival strategy game for up to 4 players. Claim land, build, gather resources, command squads and survive the waves. You lose when your HQ falls.</p>
+<h4>Features</h4>
+<ul>
+<li>Co-op for up to 4 players: one host and up to 3 friends.</li>
+<li>Territory claimed by cells, with income from gatherers.</li>
+<li>Four soldier types (rifle, shotgun, marksman, engineer), one type per squad.</li>
+<li>Engineers repair buildings, including the HQ, using wood.</li>
+<li>Barracks to train troops, with squad selection in the lobby.</li>
+<li>Zombie waves that grow over time, with runners, brutes and screamers.</li>
+</ul>
+<h4>How it works</h4>
+<p>Built in Godot 4.7.2 with GDScript. The host runs the game simulation and other players send their orders to it, with network updates at 10 per second over UDP. The project has 1268 headless tests, plus window autotests for screenshots.</p>
+<h4>Status</h4>
+<p>Version 0.1.0. Friends are testing now. A free, non-commercial release on itch.io is planned for January 2027. The win condition (holding a beacon) is planned for after release.</p></template>
 <template id="d-azs" data-title="Adaptive Zombie Survival · Minecraft mod"><p>Adaptive Zombie Survival is a Minecraft 1.20.1 Forge mod that makes zombies relentless. It runs on the server only, so players can join with a normal unmodded client. In single player, install it like any other mod.</p>
 <h4>Zombies that don't give up</h4>
 <p>Vanilla zombies walk toward you and get stuck behind the first wall. These zombies work the problem instead:</p>
@@ -820,6 +844,7 @@ const GAL = {
   ledger: [["picker-dark","Item picker with the AI's options"],["picker-light","Item picker, light theme"],["items-dark","Items catalogue: price, cost, profit, stock"],["items-light","Items catalogue, light theme"],["remove-dark","Quote builder"],["remove-light","Quote builder with open questions, light theme"]].map(([f,c]) => ["img/ledger/"+f+".webp","Ledger Line · "+c+" · demo data"]),
   cms: [["welcome","Welcome"],["explore","Explore careers"],["market-trends","Market trends with a forecast"],["skill-gap","Skill-gap roadmap"]].map(([f,c]) => ["img/cms/"+f+".webp","Career Market Simulator (mobile app) · "+c]),
   devhub: [["command-center","Command Center"],["workspaces","Workspaces"],["folders","Folders"],["task-queue","Task queue"],["review","Review inbox"]].map(([f,c]) => ["img/devhub/"+f+".webp","DEVHUB · "+c+" (private details blurred)"]),
+  zombiecast: [["img/zombiecast/lobby.webp","ZombieCast · multiplayer lobby"]],
   pyromax: [["img/pyromax-hero.webp","Pyromax · home page (client project: other pages stay private)"]]
 };
 const lb = $("lb"); let gal = [], gi = 0;
