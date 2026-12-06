@@ -150,6 +150,7 @@ p{margin:0 0 14px;color:#b9beba;max-width:62ch}
 .gh::before{content:"//";color:#3f8f50}
 .lead+.grid3{margin-top:clamp(14px,2vw,22px)}
 .grp .grid3{margin-top:0}
+@media(min-width:901px){.grp[data-grp=games] .grid3{grid-template-columns:repeat(3,1fr)}}
 .grp .grid3+.rv{margin-top:clamp(14px,2vw,22px)}
 .grp .lead+.grid3{margin-top:clamp(14px,2vw,22px)}
 .grid3 .txt{display:flex;flex-direction:column;flex:1}
@@ -387,7 +388,7 @@ footer.end a{color:var(--dim);text-decoration:none}footer.end a:hover{color:var(
     </article>
       </div>
     </div>
-    <div class="grp" data-grp="games">
+<div class="grp" data-grp="games">
       <p class="gh rv"><span>Games &amp; mods</span><em>3</em></p>
 
       <div class="grid3">
